@@ -1,8 +1,8 @@
 # Expense Tracker
 
-> This is the starter project used in my [Claude Code course](https://codewithmosh.com/p/claude-code).
+> This is the starter project used in my practice.
 
-A basic expense tracker app built with React. It intentionally has a bug, poor UI, and messy code — all of which we fix together throughout the course.
+A basic expense tracker app built with React. It intentionally has a bug, poor UI, and messy code — all of which I fix  throughout my practice.
 
 ## Getting Started
 
