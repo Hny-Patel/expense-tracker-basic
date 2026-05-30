@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import { CATEGORIES } from './constants/categories'
+import { formatCurrency } from './utils/format'
 
-const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
+const INCOME_STYLE  = { color: '#34d399', fontWeight: 600, fontSize: '13.5px' };
+const EXPENSE_STYLE = { color: '#f87171', fontWeight: 600, fontSize: '13.5px' };
 
 function TransactionList({ transactions, onDelete }) {
   const [filterType, setFilterType] = useState("all");
@@ -14,6 +17,10 @@ function TransactionList({ transactions, onDelete }) {
     filtered = filtered.filter(t => t.category === filterCategory);
   }
 
+  const handleDelete = (id) => {
+    if (window.confirm("Delete this transaction?")) onDelete(id);
+  };
+
   return (
     <div className="transactions">
       <h2>Transactions</h2>
@@ -25,7 +32,7 @@ function TransactionList({ transactions, onDelete }) {
         </select>
         <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
           <option value="all">All Categories</option>
-          {categories.map(cat => (
+          {CATEGORIES.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
@@ -42,26 +49,29 @@ function TransactionList({ transactions, onDelete }) {
           </tr>
         </thead>
         <tbody>
-          {filtered.map(t => (
-            <tr key={t.id}>
-              <td>{t.date}</td>
-              <td>{t.description}</td>
-              <td>{t.category}</td>
-              <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
-                {t.type === "income" ? "+" : "-"}${t.amount}
-              </td>
-              <td>
-                <button
-                  className="delete-btn"
-                  onClick={() => {
-                    if (window.confirm("Delete this transaction?")) onDelete(t.id);
-                  }}
-                >
-                  Delete
-                </button>
+          {filtered.length === 0 ? (
+            <tr>
+              <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: '#475569' }}>
+                No transactions match the selected filters.
               </td>
             </tr>
-          ))}
+          ) : (
+            filtered.map(t => (
+              <tr key={t.id}>
+                <td>{t.date}</td>
+                <td>{t.description}</td>
+                <td>{t.category}</td>
+                <td style={t.type === "income" ? INCOME_STYLE : EXPENSE_STYLE}>
+                  {t.type === "income" ? "+" : "-"}{formatCurrency(t.amount)}
+                </td>
+                <td>
+                  <button className="delete-btn" onClick={() => handleDelete(t.id)}>
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
